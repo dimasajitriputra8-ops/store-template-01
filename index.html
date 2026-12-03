@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -12,6 +13,7 @@
 <body>
     <button class="back-to-top" aria-label="Kembali ke atas">↑</button>
 
+    <!-- BACKGROUND MUSIK -->
     <div class="music-bg" aria-hidden="true">
         <div class="music-shape shape-1">♪</div>
         <div class="music-shape shape-2">♫</div>
@@ -19,7 +21,10 @@
         <div class="music-headphone">🎧</div>
     </div>
 
+    <!-- KONTEN UTAMA -->
     <main class="container">
+
+        <!-- HEADER -->
         <header class="header">
             <div class="top-bar">
                 <button class="menu-button" type="button" aria-label="Buka menu">☰</button>
@@ -64,8 +69,15 @@
             </div>
         </header>
 
+        <!-- DAFTAR PRODUK -->
         <section class="products" aria-label="Daftar produk">
-            <article class="product">
+
+            <!-- PRODUK 1 -->
+            <article
+                class="product"
+                data-product-id="body-pata"
+                data-product-price="37000"
+            >
                 <div class="product-image">
                     <img
                         src="file_0000000039ac8211adabc3ce733136e4.png"
@@ -83,6 +95,7 @@
                 <h3>JDM ELLAN FVNKY - BODY PATA²</h3>
                 <p>FLM.</p>
 
+                <!-- MUSIC PLAYER -->
                 <div class="music-player">
                     <button class="play-button" type="button" aria-label="Putar audio">
                         <span class="play-icon">▶</span>
@@ -107,10 +120,31 @@
 
                 <p class="price">Rp37.000</p>
                 <p class="sold">0 terjual</p>
-                <a href="https://wa.me/6281378484995" class="buy-button">BELI</a>
+
+                <!-- TOMBOL BELI DAN KERANJANG -->
+                <div class="product-actions">
+                    <a
+                        href="https://wa.me/6281378484995"
+                        class="buy-button"
+                    >BELI</a>
+
+                    <button
+                        class="add-cart-button"
+                        type="button"
+                        aria-label="Tambahkan BODY PATA ke keranjang"
+                        title="Tambahkan ke keranjang"
+                    >
+                        🛒
+                    </button>
+                </div>
             </article>
 
-            <article class="product">
+            <!-- PRODUK 2 -->
+            <article
+                class="product"
+                data-product-id="thai-style"
+                data-product-price="43000"
+            >
                 <div class="product-image">
                     <img
                         src="file_0000000039ac8211adabc3ce733136e4.png"
@@ -128,6 +162,7 @@
                 <h3>THAI STYLE - MIMI PIPI 2</h3>
                 <p>FLM.</p>
 
+                <!-- MUSIC PLAYER -->
                 <div class="music-player">
                     <button class="play-button" type="button" aria-label="Putar audio">
                         <span class="play-icon">▶</span>
@@ -152,9 +187,105 @@
 
                 <p class="price">Rp43.000</p>
                 <p class="sold">0 terjual</p>
-                <a href="https://wa.me/6281378484995" class="buy-button">BELI</a>
+
+                <!-- TOMBOL BELI DAN KERANJANG -->
+                <div class="product-actions">
+                    <a
+                        href="https://wa.me/6281378484995"
+                        class="buy-button"
+                    >BELI</a>
+
+                    <button
+                        class="add-cart-button"
+                        type="button"
+                        aria-label="Tambahkan THAI STYLE ke keranjang"
+                        title="Tambahkan ke keranjang"
+                    >
+                        🛒
+                    </button>
+                </div>
             </article>
+
         </section>
     </main>
+
+    <!-- NOTIFIKASI KERANJANG -->
+    <div
+        class="cart-toast"
+        id="cartToast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+    <!-- PANEL KERANJANG -->
+    <div class="cart-overlay" id="cartOverlay" hidden>
+        <section
+            class="cart-panel"
+            id="cartPanel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cartTitle"
+        >
+            <div class="cart-header">
+                <h2 id="cartTitle">🛒 Keranjang Belanja</h2>
+
+                <button
+                    class="cart-close"
+                    id="cartClose"
+                    type="button"
+                    aria-label="Tutup keranjang"
+                >×</button>
+            </div>
+
+            <!-- DAFTAR PRODUK KERANJANG -->
+            <div class="cart-items" id="cartItems">
+                <p class="cart-empty">
+                    Keranjang kamu masih kosong.
+                </p>
+            </div>
+
+            <!-- TOTAL HARGA -->
+            <div class="cart-summary">
+                <span>Total belanja</span>
+                <strong id="cartTotal">Rp0</strong>
+            </div>
+
+            <button
+                class="cart-checkout-button"
+                id="cartCheckout"
+                type="button"
+                disabled
+            >
+                CHECKOUT VIA WHATSAPP
+            </button>
+        </section>
+    </div>
+
+    <!-- TOMBOL CHECKOUT MENGAMBANG -->
+    <div class="floating-checkout" id="floatingCheckout" hidden>
+        <button
+            class="floating-cart-button"
+            id="floatingCartButton"
+            type="button"
+        >
+            <span>🛒</span>
+            <span>LIHAT KERANJANG</span>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <div class="floating-total">
+            <span>Total:</span>
+            <strong id="floatingTotal">Rp0</strong>
+        </div>
+
+        <button
+            class="floating-checkout-button"
+            id="floatingCheckoutButton"
+            type="button"
+        >
+            CHECKOUT
+        </button>
+    </div>
+
 </body>
 </html>
