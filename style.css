@@ -21,6 +21,7 @@ body {
     min-height: 100vh;
     margin: 0;
     padding: 20px;
+    padding-bottom: 130px;
     font-family: Arial, sans-serif;
     color: #fff;
     background: linear-gradient(
@@ -55,8 +56,9 @@ body::before {
     margin: 0 auto;
 }
 
-/* Semua kartu produk memiliki lebar yang konsisten,
-   termasuk jika HTML menempatkannya di luar container. */
+.products {
+    width: 100%;
+}
 
 .product {
     width: 100%;
@@ -156,8 +158,6 @@ body::before {
     color: #777;
 }
 
-/* Tampilan ketika pencarian dibuka oleh JavaScript. */
-
 .top-bar.search-active .menu-button {
     display: none;
 }
@@ -236,13 +236,24 @@ body::before {
     font-size: 12px;
 }
 
-/* 8. TOMBOL BELI */
+/* 8. TOMBOL BELI DAN KERANJANG */
 
-.buy-button {
-    display: block;
+.product-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
     width: 100%;
     margin-top: 15px;
-    padding: 13px;
+}
+
+.buy-button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
     color: #b45cff;
     font-weight: 900;
     text-align: center;
@@ -265,7 +276,53 @@ body::before {
 }
 
 .buy-button:active {
-    transform: scale(0.98);
+    transform: scale(0.96);
+}
+
+.add-cart-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    min-height: 44px;
+    color: #fff;
+    font-size: 21px;
+    background: linear-gradient(135deg, #6425a0, #9b4dff);
+    border: 1px solid #b45cff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.add-cart-button:hover {
+    background: linear-gradient(135deg, #8236c7, #b45cff);
+    box-shadow: 0 0 15px rgba(180, 92, 255, 0.35);
+}
+
+.add-cart-button:active {
+    transform: scale(0.88);
+}
+
+.add-cart-button.added {
+    animation: cartButtonPop 0.35s ease;
+}
+
+@keyframes cartButtonPop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
 
 /* 9. PEMUTAR MUSIK */
@@ -431,85 +488,26 @@ body::before {
     border-radius: 2px;
 }
 
-.mini-spectrum span:nth-child(1) {
-    height: 5px;
-}
-
-.mini-spectrum span:nth-child(2) {
-    height: 9px;
-}
-
-.mini-spectrum span:nth-child(3) {
-    height: 14px;
-}
-
-.mini-spectrum span:nth-child(4) {
-    height: 20px;
-}
-
-.mini-spectrum span:nth-child(5) {
-    height: 12px;
-}
-
-.mini-spectrum span:nth-child(6) {
-    height: 7px;
-}
-
-.mini-spectrum span:nth-child(7) {
-    height: 16px;
-}
-
-.mini-spectrum span:nth-child(8) {
-    height: 22px;
-}
-
-.mini-spectrum span:nth-child(9) {
-    height: 13px;
-}
-
-.mini-spectrum span:nth-child(10) {
-    height: 8px;
-}
-
-.mini-spectrum span:nth-child(11) {
-    height: 18px;
-}
-
-.mini-spectrum span:nth-child(12) {
-    height: 11px;
-}
-
-.mini-spectrum span:nth-child(13) {
-    height: 21px;
-}
-
-.mini-spectrum span:nth-child(14) {
-    height: 15px;
-}
-
-.mini-spectrum span:nth-child(15) {
-    height: 7px;
-}
-
-.mini-spectrum span:nth-child(16) {
-    height: 17px;
-}
-
-.mini-spectrum span:nth-child(17) {
-    height: 10px;
-}
-
-.mini-spectrum span:nth-child(18) {
-    height: 20px;
-}
-
-.mini-spectrum span:nth-child(19) {
-    height: 13px;
-}
-
-.mini-spectrum span:nth-child(20) {
-    height: 6px;
-}
+.mini-spectrum span:nth-child(1) { height: 5px; }
+.mini-spectrum span:nth-child(2) { height: 9px; }
+.mini-spectrum span:nth-child(3) { height: 14px; }
+.mini-spectrum span:nth-child(4) { height: 20px; }
+.mini-spectrum span:nth-child(5) { height: 12px; }
+.mini-spectrum span:nth-child(6) { height: 7px; }
+.mini-spectrum span:nth-child(7) { height: 16px; }
+.mini-spectrum span:nth-child(8) { height: 22px; }
+.mini-spectrum span:nth-child(9) { height: 13px; }
+.mini-spectrum span:nth-child(10) { height: 8px; }
+.mini-spectrum span:nth-child(11) { height: 18px; }
+.mini-spectrum span:nth-child(12) { height: 11px; }
+.mini-spectrum span:nth-child(13) { height: 21px; }
+.mini-spectrum span:nth-child(14) { height: 15px; }
+.mini-spectrum span:nth-child(15) { height: 7px; }
+.mini-spectrum span:nth-child(16) { height: 17px; }
+.mini-spectrum span:nth-child(17) { height: 10px; }
+.mini-spectrum span:nth-child(18) { height: 20px; }
+.mini-spectrum span:nth-child(19) { height: 13px; }
+.mini-spectrum span:nth-child(20) { height: 6px; }
 
 /* 13. BACKGROUND MUSIK */
 
@@ -535,8 +533,7 @@ body::before {
 }
 
 @keyframes floatMusic {
-    0%,
-    100% {
+    0%, 100% {
         transform: translateY(0);
     }
 
@@ -578,8 +575,7 @@ body::before {
 }
 
 @keyframes headphoneFloat {
-    0%,
-    100% {
+    0%, 100% {
         transform: translateY(0) rotate(-15deg);
     }
 
@@ -678,8 +674,7 @@ body::before {
 }
 
 @keyframes scrollHint {
-    0%,
-    100% {
+    0%, 100% {
         opacity: 0.45;
         transform: translateY(0);
     }
@@ -690,7 +685,384 @@ body::before {
     }
 }
 
-/* 18. EFEK FOKUS KEYBOARD */
+/* 18. NOTIFIKASI KERANJANG */
+
+.cart-toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    z-index: 10010;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+    background: #32104f;
+    border: 1px solid #9b4dff;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -15px);
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.cart-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* 19. LAPISAN BELAKANG PANEL KERANJANG */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.cart-overlay[hidden] {
+    display: none;
+}
+
+.cart-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 20. PANEL KERANJANG */
+
+.cart-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 440px;
+    max-height: min(80vh, 650px);
+    padding: 20px;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(145deg, #21102f, #12091d);
+    border: 1px solid rgba(180, 92, 255, 0.5);
+    border-radius: 18px;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.55);
+    transform: translateY(25px) scale(0.96);
+    transition: transform 0.3s ease;
+}
+
+.cart-overlay.open .cart-panel {
+    transform: translateY(0) scale(1);
+}
+
+.cart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(180, 92, 255, 0.25);
+}
+
+.cart-header h2 {
+    font-size: 19px;
+}
+
+.cart-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    color: #fff;
+    font-size: 25px;
+    line-height: 1;
+    background: #321b45;
+    border: 1px solid rgba(180, 92, 255, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.cart-close:hover {
+    background: #7434a8;
+}
+
+/* 21. ISI KERANJANG */
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 80px;
+    margin: 15px 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.cart-empty {
+    padding: 30px 10px;
+    color: #999;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Item produk yang dibuat oleh JavaScript */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(180, 92, 255, 0.15);
+    animation: cartItemEnter 0.25s ease;
+}
+
+@keyframes cartItemEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.cart-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-name {
+    margin-bottom: 5px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.cart-item-price {
+    color: #c28aff;
+    font-size: 13px;
+}
+
+.cart-remove-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    color: #ff8585;
+    font-size: 17px;
+    background: rgba(255, 70, 70, 0.1);
+    border: 1px solid rgba(255, 90, 90, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.cart-remove-button:hover {
+    background: rgba(255, 70, 70, 0.25);
+}
+
+.cart-remove-button:active {
+    transform: scale(0.9);
+}
+
+/* 22. RINGKASAN TOTAL */
+
+.cart-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(180, 92, 255, 0.3);
+    color: #ccc;
+    font-size: 14px;
+}
+
+.cart-summary strong {
+    color: #fff;
+    font-size: 20px;
+}
+
+/* 23. TOMBOL CHECKOUT PANEL */
+
+.cart-checkout-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, #742bb5, #a64dff);
+    border: 1px solid #c28aff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.cart-checkout-button:hover:not(:disabled) {
+    box-shadow: 0 0 20px rgba(180, 92, 255, 0.35);
+}
+
+.cart-checkout-button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.cart-checkout-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* 24. CHECKOUT MENGAMBANG DI BAWAH */
+
+.floating-checkout {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 18px;
+    background: rgba(15, 4, 26, 0.96);
+    border-top: 1px solid rgba(155, 77, 255, 0.4);
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: checkoutSlideUp 0.35s ease;
+}
+
+.floating-checkout[hidden] {
+    display: none;
+}
+
+@keyframes checkoutSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.floating-cart-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 9px 13px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    background: #32104f;
+    border: 1px solid #9b4dff;
+    border-radius: 9px;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.floating-cart-button:hover {
+    background: #512078;
+}
+
+.floating-cart-button:active {
+    transform: scale(0.96);
+}
+
+.cart-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    background: #a64dff;
+    border-radius: 50px;
+}
+
+.floating-total {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 90px;
+    color: #aaa;
+    font-size: 10px;
+}
+
+.floating-total strong {
+    color: #fff;
+    font-size: 14px;
+}
+
+.floating-checkout-button {
+    min-height: 42px;
+    padding: 10px 17px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #742bb5, #a64dff);
+    border: 1px solid #c28aff;
+    border-radius: 9px;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.floating-checkout-button:hover {
+    box-shadow: 0 0 15px rgba(180, 92, 255, 0.4);
+}
+
+.floating-checkout-button:active {
+    transform: scale(0.95);
+}
+
+/* 25. EFEK FOKUS KEYBOARD */
 
 button:focus-visible,
 a:focus-visible,
@@ -699,11 +1071,12 @@ input:focus-visible {
     outline-offset: 4px;
 }
 
-/* 19. RESPONSIVE TABLET */
+/* 26. RESPONSIVE TABLET */
 
 @media (max-width: 768px) {
     body {
         padding: 16px;
+        padding-bottom: 130px;
     }
 
     .container,
@@ -716,11 +1089,12 @@ input:focus-visible {
     }
 }
 
-/* 20. RESPONSIVE HP */
+/* 27. RESPONSIVE HP */
 
 @media (max-width: 480px) {
     body {
         padding: 12px;
+        padding-bottom: 145px;
     }
 
     .header {
@@ -782,13 +1156,49 @@ input:focus-visible {
     .music-headphone {
         font-size: 65px;
     }
+
+    .cart-panel {
+        max-height: 85vh;
+        padding: 16px;
+        border-radius: 15px;
+    }
+
+    .cart-header h2 {
+        font-size: 17px;
+    }
+
+    .floating-checkout {
+        justify-content: space-between;
+        gap: 7px;
+        padding: 10px;
+    }
+
+    .floating-cart-button {
+        gap: 5px;
+        padding: 9px;
+        font-size: 10px;
+    }
+
+    .floating-total {
+        min-width: 75px;
+    }
+
+    .floating-total strong {
+        font-size: 12px;
+    }
+
+    .floating-checkout-button {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
 }
 
-/* 21. HP LAYAR SANGAT KECIL */
+/* 28. HP LAYAR SANGAT KECIL */
 
 @media (max-width: 350px) {
     body {
         padding: 8px;
+        padding-bottom: 145px;
     }
 
     .product {
@@ -807,9 +1217,33 @@ input:focus-visible {
         font-size: 9px;
         letter-spacing: 2px;
     }
+
+    .floating-checkout {
+        gap: 5px;
+        padding: 8px 5px;
+    }
+
+    .floating-cart-button {
+        gap: 4px;
+        padding: 8px 6px;
+        font-size: 9px;
+    }
+
+    .floating-total {
+        min-width: 65px;
+    }
+
+    .floating-checkout-button {
+        padding: 9px 8px;
+        font-size: 9px;
+    }
+
+    .cart-panel {
+        padding: 13px;
+    }
 }
 
-/* 22. PENGATURAN ANIMASI */
+/* 29. PENGATURAN ANIMASI */
 
 @media (prefers-reduced-motion: reduce) {
     *,
