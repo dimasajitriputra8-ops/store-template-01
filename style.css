@@ -1,9 +1,25 @@
 
 /* ========================================
-   DERBAYMIX - MAIN STYLESHEET
+   DERBAYMIX - CHRISTMAS EDITION
    ======================================== */
 
-/* 1. RESET DASAR */
+/* 1. RESET DAN WARNA DASAR */
+
+:root {
+    --bg-main: #071810;
+    --bg-secondary: #10291d;
+    --bg-card: #13251c;
+    --bg-panel: #102219;
+    --green: #1e7045;
+    --green-light: #35a66a;
+    --gold: #e5c477;
+    --gold-light: #f5dfa0;
+    --red: #a8323e;
+    --red-light: #d6535d;
+    --text: #fffaf0;
+    --text-muted: #b8c5ba;
+    --border: rgba(229, 196, 119, 0.28);
+}
 
 * {
     box-sizing: border-box;
@@ -14,7 +30,7 @@
 html {
     min-height: 100%;
     scroll-behavior: smooth;
-    background: #10001f;
+    background: var(--bg-main);
 }
 
 body {
@@ -23,15 +39,23 @@ body {
     padding: 20px;
     padding-bottom: 130px;
     font-family: Arial, sans-serif;
-    color: #fff;
-    background: linear-gradient(
-        135deg,
-        #0b0014,
-        #240044,
-        #10001f
-    );
+    color: var(--text);
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(40, 111, 69, 0.25),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            #06140d,
+            #10291d 48%,
+            #071810
+        );
     overflow-x: hidden;
 }
+
+/* Cahaya lembut di latar belakang */
 
 body::before {
     content: "";
@@ -39,11 +63,46 @@ body::before {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: radial-gradient(
-        circle at 20% 20%,
-        rgba(138, 43, 226, 0.22),
-        transparent 40%
-    );
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(229, 196, 119, 0.09),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(168, 50, 62, 0.08),
+            transparent 35%
+        );
+}
+
+/* Efek salju ringan */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: -100px 0 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image:
+        radial-gradient(2px 2px at 30px 40px, #fff 98%, transparent),
+        radial-gradient(2px 2px at 100px 150px, #fff 98%, transparent),
+        radial-gradient(3px 3px at 180px 80px, #fff 98%, transparent),
+        radial-gradient(2px 2px at 250px 210px, #fff 98%, transparent),
+        radial-gradient(2px 2px at 320px 120px, #fff 98%, transparent),
+        radial-gradient(3px 3px at 400px 250px, #fff 98%, transparent);
+    background-size: 450px 300px;
+    animation: christmasSnow 18s linear infinite;
+}
+
+@keyframes christmasSnow {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(300px);
+    }
 }
 
 /* 2. CONTAINER UTAMA */
@@ -61,41 +120,74 @@ body::before {
 }
 
 .product {
+    position: relative;
     width: 100%;
     max-width: 600px;
     margin: 20px auto 0;
     padding: 20px;
-    background: #1a1a1a;
-    border: 1px solid rgba(155, 77, 255, 0.18);
-    border-radius: 15px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25, 54, 38, 0.98),
+            rgba(13, 34, 23, 0.98)
+        );
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
     transition:
         transform 0.25s ease,
-        box-shadow 0.25s ease;
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
     transform: scale(1);
+}
+
+.product:hover {
+    border-color: rgba(229, 196, 119, 0.55);
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.32),
+        0 0 20px rgba(229, 196, 119, 0.07);
 }
 
 /* 3. HEADER */
 
 .header {
+    position: relative;
     padding: 30px 10px;
     text-align: center;
 }
 
 .header h1 {
     margin-bottom: 10px;
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    color: var(--gold-light);
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 22px rgba(229, 196, 119, 0.2);
 }
 
-.header p {
-    color: #999;
+.header > p {
+    color: var(--text-muted);
     line-height: 1.5;
+}
+
+/* Hiasan tulisan Natal */
+
+.header h1::before {
+    content: "✦ ";
+    color: var(--red-light);
+}
+
+.header h1::after {
+    content: " ✦";
+    color: var(--red-light);
 }
 
 /* 4. TOP BAR */
 
 .top-bar {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -103,9 +195,10 @@ body::before {
     height: 46px;
     margin-bottom: 28px;
     padding: 0 14px;
-    background: rgba(10, 0, 20, 0.65);
-    border: 1px solid rgba(155, 77, 255, 0.25);
-    border-radius: 10px;
+    background: rgba(5, 22, 13, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
 }
 
 .menu-button,
@@ -117,7 +210,7 @@ body::before {
     width: 28px;
     height: 28px;
     padding: 0;
-    color: #fff;
+    color: var(--gold-light);
     font-size: 23px;
     background: transparent;
     border: none;
@@ -147,7 +240,7 @@ body::before {
     min-width: 0;
     height: 32px;
     padding: 0 5px;
-    color: #fff;
+    color: var(--text);
     font-size: 14px;
     background: transparent;
     border: none;
@@ -155,7 +248,7 @@ body::before {
 }
 
 .search-input::placeholder {
-    color: #777;
+    color: #91a496;
 }
 
 .top-bar.search-active .menu-button {
@@ -170,6 +263,7 @@ body::before {
 
 .product h3 {
     margin-bottom: 8px;
+    color: var(--gold-light);
     font-size: 20px;
     font-weight: 700;
     line-height: 1.4;
@@ -178,7 +272,7 @@ body::before {
 
 .product p {
     margin-bottom: 8px;
-    color: #aaa;
+    color: var(--text-muted);
     line-height: 1.5;
 }
 
@@ -188,17 +282,15 @@ body::before {
 }
 
 @keyframes cardGlow {
-    0%,
-    100% {
+    0%, 100% {
         box-shadow:
-            0 0 10px rgba(155, 77, 255, 0.30),
-            0 0 24px rgba(155, 77, 255, 0.12);
+            0 0 12px rgba(53, 166, 106, 0.18),
+            0 0 25px rgba(229, 196, 119, 0.08);
     }
-
     50% {
         box-shadow:
-            0 0 16px rgba(155, 77, 255, 0.45),
-            0 0 34px rgba(155, 77, 255, 0.20);
+            0 0 20px rgba(53, 166, 106, 0.3),
+            0 0 35px rgba(229, 196, 119, 0.16);
     }
 }
 
@@ -208,7 +300,8 @@ body::before {
     position: relative;
     width: 100%;
     overflow: hidden;
-    border-radius: 12px;
+    border: 1px solid rgba(229, 196, 119, 0.18);
+    border-radius: 13px;
 }
 
 .product-image img,
@@ -225,14 +318,14 @@ body::before {
 
 .price {
     margin-top: 8px;
-    color: #fff !important;
-    font-size: 20px;
+    color: var(--gold-light) !important;
+    font-size: 21px;
     font-weight: bold;
 }
 
 .sold {
     margin-top: 3px;
-    color: #777 !important;
+    color: #91a496 !important;
     font-size: 12px;
 }
 
@@ -254,25 +347,23 @@ body::before {
     min-width: 0;
     margin: 0;
     padding: 12px;
-    color: #b45cff;
+    color: #fff8e7;
     font-weight: 900;
     text-align: center;
     text-decoration: none;
-    background: #1a1a1a;
-    border: 1px solid #6b3fa0;
+    background: linear-gradient(135deg, #17643d, #23834f);
+    border: 1px solid #4ca66f;
     border-radius: 10px;
     cursor: pointer;
     transition:
         background 0.2s ease,
         border-color 0.2s ease,
-        color 0.2s ease,
         transform 0.2s ease;
 }
 
 .buy-button:hover {
-    color: #fff;
-    background: #6b3fa0;
-    border-color: #9b4dff;
+    background: linear-gradient(135deg, #237d4e, #319c60);
+    border-color: var(--gold);
 }
 
 .buy-button:active {
@@ -288,8 +379,8 @@ body::before {
     min-height: 44px;
     color: #fff;
     font-size: 21px;
-    background: linear-gradient(135deg, #6425a0, #9b4dff);
-    border: 1px solid #b45cff;
+    background: linear-gradient(135deg, #8f2935, #bd3e49);
+    border: 1px solid #e06b70;
     border-radius: 10px;
     cursor: pointer;
     transition:
@@ -299,8 +390,8 @@ body::before {
 }
 
 .add-cart-button:hover {
-    background: linear-gradient(135deg, #8236c7, #b45cff);
-    box-shadow: 0 0 15px rgba(180, 92, 255, 0.35);
+    background: linear-gradient(135deg, #a93240, #d64c57);
+    box-shadow: 0 0 15px rgba(214, 76, 87, 0.25);
 }
 
 .add-cart-button:active {
@@ -312,17 +403,9 @@ body::before {
 }
 
 @keyframes cartButtonPop {
-    0% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.2);
-    }
-
-    100% {
-        transform: scale(1);
-    }
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
 }
 
 /* 9. PEMUTAR MUSIK */
@@ -354,20 +437,17 @@ body::before {
     height: 24px;
     margin: 0;
     padding: 0;
-    color: #fff;
+    color: var(--gold-light);
     font-size: 16px;
     line-height: 24px;
     background: transparent;
     border: none;
     cursor: pointer;
-    transition:
-        transform 0.12s ease,
-        opacity 0.12s ease;
+    transition: transform 0.12s ease;
 }
 
 .play-button:active {
     transform: scale(0.82);
-    opacity: 0.7;
 }
 
 .play-icon {
@@ -397,7 +477,7 @@ body::before {
     top: 0;
     width: 4px;
     height: 16px;
-    background: #fff;
+    background: var(--gold-light);
     border-radius: 1px;
 }
 
@@ -425,7 +505,7 @@ body::before {
     width: 100%;
     height: 6px;
     margin: 0;
-    background: #333;
+    background: #34483b;
     border-radius: 10px;
     cursor: pointer;
     touch-action: none;
@@ -437,7 +517,7 @@ body::before {
     position: relative;
     width: 0%;
     height: 100%;
-    background: #fff;
+    background: linear-gradient(90deg, var(--green-light), var(--gold));
     border-radius: 10px;
 }
 
@@ -448,7 +528,8 @@ body::before {
     z-index: 2;
     width: 12px;
     height: 12px;
-    background: #fff;
+    background: var(--gold-light);
+    border: 2px solid #fff;
     border-radius: 50%;
     cursor: grab;
     transform: translate(-50%, -50%);
@@ -465,7 +546,7 @@ body::before {
     display: flex;
     justify-content: space-between;
     margin-top: 5px;
-    color: #999;
+    color: #9eafa2;
     font-size: 11px;
 }
 
@@ -484,7 +565,7 @@ body::before {
 .mini-spectrum span {
     width: 2px;
     height: 8px;
-    background: #999;
+    background: var(--gold);
     border-radius: 2px;
 }
 
@@ -526,20 +607,15 @@ body::before {
     top: 20%;
     left: 20%;
     width: 160px;
-    color: #b45cff;
-    opacity: 0.15;
-    filter: blur(0.5px) drop-shadow(0 0 18px #9b4dff);
+    color: var(--gold);
+    opacity: 0.12;
+    filter: blur(0.5px) drop-shadow(0 0 18px rgba(229, 196, 119, 0.5));
     animation: floatMusic 8s ease-in-out infinite;
 }
 
 @keyframes floatMusic {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-20px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
 }
 
 .shape-1 {
@@ -569,7 +645,7 @@ body::before {
     left: 15%;
     font-size: 90px;
     opacity: 0.05;
-    filter: drop-shadow(0 0 15px #9b4dff);
+    filter: drop-shadow(0 0 15px var(--gold));
     transform: rotate(-15deg);
     animation: headphoneFloat 10s ease-in-out infinite;
 }
@@ -578,7 +654,6 @@ body::before {
     0%, 100% {
         transform: translateY(0) rotate(-15deg);
     }
-
     50% {
         transform: translateY(-15px) rotate(-10deg);
     }
@@ -596,13 +671,13 @@ body::before {
     justify-content: center;
     width: 38px;
     height: 38px;
-    color: #000;
+    color: #17251b;
     font-size: 22px;
     font-weight: bold;
-    background: #fff;
-    border: none;
+    background: var(--gold-light);
+    border: 1px solid #fff0c4;
     border-radius: 50%;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     cursor: pointer;
     transform: translateX(-50%);
 }
@@ -617,12 +692,12 @@ body::before {
     gap: 8px 18px;
     margin-top: 22px;
     padding: 12px 0;
-    border-top: 1px solid rgba(155, 77, 255, 0.18);
-    border-bottom: 1px solid rgba(155, 77, 255, 0.18);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }
 
 .store-highlights span {
-    color: #aaa;
+    color: #c0cfc3;
     font-size: 10px;
     letter-spacing: 0.8px;
     white-space: nowrap;
@@ -638,7 +713,7 @@ body::before {
 
 .intro-label {
     margin-bottom: 12px;
-    color: #b45cff;
+    color: var(--gold);
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 3px;
@@ -646,7 +721,7 @@ body::before {
 
 .store-intro > p {
     margin-bottom: 16px;
-    color: #ddd;
+    color: #e1e9e2;
     font-size: 14px;
     line-height: 1.6;
 }
@@ -659,7 +734,7 @@ body::before {
 }
 
 .intro-features span {
-    color: #888;
+    color: #a9b9ad;
     font-size: 11px;
 }
 
@@ -667,7 +742,7 @@ body::before {
 
 .scroll-hint {
     margin-top: 25px;
-    color: #666;
+    color: var(--gold);
     font-size: 9px;
     letter-spacing: 2px;
     animation: scrollHint 2.5s ease-in-out infinite;
@@ -678,7 +753,6 @@ body::before {
         opacity: 0.45;
         transform: translateY(0);
     }
-
     50% {
         opacity: 1;
         transform: translateY(4px);
@@ -695,11 +769,11 @@ body::before {
     width: max-content;
     max-width: calc(100% - 32px);
     padding: 12px 18px;
-    color: #fff;
+    color: var(--text);
     font-size: 13px;
     text-align: center;
-    background: #32104f;
-    border: 1px solid #9b4dff;
+    background: #183b29;
+    border: 1px solid var(--gold);
     border-radius: 10px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
     opacity: 0;
@@ -728,9 +802,9 @@ body::before {
     align-items: center;
     justify-content: center;
     padding: 18px;
-    background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    background: rgba(0, 10, 5, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     opacity: 0;
     visibility: hidden;
     transition:
@@ -757,11 +831,11 @@ body::before {
     max-height: min(80vh, 650px);
     padding: 20px;
     overflow: hidden;
-    color: #fff;
-    background: linear-gradient(145deg, #21102f, #12091d);
-    border: 1px solid rgba(180, 92, 255, 0.5);
+    color: var(--text);
+    background: linear-gradient(145deg, #183725, #0b1c12);
+    border: 1px solid var(--gold);
     border-radius: 18px;
-    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.6);
     transform: translateY(25px) scale(0.96);
     transition: transform 0.3s ease;
 }
@@ -776,10 +850,11 @@ body::before {
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 15px;
-    border-bottom: 1px solid rgba(180, 92, 255, 0.25);
+    border-bottom: 1px solid var(--border);
 }
 
 .cart-header h2 {
+    color: var(--gold-light);
     font-size: 19px;
 }
 
@@ -793,15 +868,15 @@ body::before {
     color: #fff;
     font-size: 25px;
     line-height: 1;
-    background: #321b45;
-    border: 1px solid rgba(180, 92, 255, 0.3);
+    background: #284c36;
+    border: 1px solid var(--border);
     border-radius: 8px;
     cursor: pointer;
     transition: background 0.2s ease;
 }
 
 .cart-close:hover {
-    background: #7434a8;
+    background: var(--red);
 }
 
 /* 21. ISI KERANJANG */
@@ -819,12 +894,10 @@ body::before {
 
 .cart-empty {
     padding: 30px 10px;
-    color: #999;
+    color: #aab9ad;
     font-size: 14px;
     text-align: center;
 }
-
-/* Item produk yang dibuat oleh JavaScript */
 
 .cart-item {
     display: flex;
@@ -832,7 +905,7 @@ body::before {
     justify-content: space-between;
     gap: 12px;
     padding: 13px 0;
-    border-bottom: 1px solid rgba(180, 92, 255, 0.15);
+    border-bottom: 1px solid rgba(229, 196, 119, 0.15);
     animation: cartItemEnter 0.25s ease;
 }
 
@@ -841,7 +914,6 @@ body::before {
         opacity: 0;
         transform: translateX(-10px);
     }
-
     to {
         opacity: 1;
         transform: translateX(0);
@@ -863,7 +935,7 @@ body::before {
 }
 
 .cart-item-price {
-    color: #c28aff;
+    color: var(--gold);
     font-size: 13px;
 }
 
@@ -874,10 +946,10 @@ body::before {
     flex-shrink: 0;
     width: 34px;
     height: 34px;
-    color: #ff8585;
+    color: #ffaaaa;
     font-size: 17px;
-    background: rgba(255, 70, 70, 0.1);
-    border: 1px solid rgba(255, 90, 90, 0.3);
+    background: rgba(168, 50, 62, 0.16);
+    border: 1px solid rgba(214, 83, 93, 0.4);
     border-radius: 8px;
     cursor: pointer;
     transition:
@@ -886,7 +958,7 @@ body::before {
 }
 
 .cart-remove-button:hover {
-    background: rgba(255, 70, 70, 0.25);
+    background: rgba(168, 50, 62, 0.35);
 }
 
 .cart-remove-button:active {
@@ -901,13 +973,13 @@ body::before {
     justify-content: space-between;
     gap: 12px;
     padding: 16px 0;
-    border-top: 1px solid rgba(180, 92, 255, 0.3);
-    color: #ccc;
+    border-top: 1px solid var(--border);
+    color: #c4d0c7;
     font-size: 14px;
 }
 
 .cart-summary strong {
-    color: #fff;
+    color: var(--gold-light);
     font-size: 20px;
 }
 
@@ -921,8 +993,8 @@ body::before {
     font-size: 13px;
     font-weight: 900;
     letter-spacing: 0.5px;
-    background: linear-gradient(135deg, #742bb5, #a64dff);
-    border: 1px solid #c28aff;
+    background: linear-gradient(135deg, #17643d, #278750);
+    border: 1px solid var(--gold);
     border-radius: 10px;
     cursor: pointer;
     transition:
@@ -932,7 +1004,7 @@ body::before {
 }
 
 .cart-checkout-button:hover:not(:disabled) {
-    box-shadow: 0 0 20px rgba(180, 92, 255, 0.35);
+    box-shadow: 0 0 20px rgba(229, 196, 119, 0.2);
 }
 
 .cart-checkout-button:active:not(:disabled) {
@@ -959,9 +1031,9 @@ body::before {
     gap: 10px;
     width: 100%;
     padding: 12px 18px;
-    background: rgba(15, 4, 26, 0.96);
-    border-top: 1px solid rgba(155, 77, 255, 0.4);
-    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
+    background: rgba(7, 24, 16, 0.97);
+    border-top: 1px solid var(--gold);
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     animation: checkoutSlideUp 0.35s ease;
@@ -976,7 +1048,6 @@ body::before {
         opacity: 0;
         transform: translateY(100%);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -994,8 +1065,8 @@ body::before {
     color: #fff;
     font-size: 12px;
     font-weight: bold;
-    background: #32104f;
-    border: 1px solid #9b4dff;
+    background: #173b28;
+    border: 1px solid var(--gold);
     border-radius: 9px;
     cursor: pointer;
     transition:
@@ -1004,7 +1075,7 @@ body::before {
 }
 
 .floating-cart-button:hover {
-    background: #512078;
+    background: #24583a;
 }
 
 .floating-cart-button:active {
@@ -1021,7 +1092,7 @@ body::before {
     color: #fff;
     font-size: 11px;
     font-weight: bold;
-    background: #a64dff;
+    background: var(--red);
     border-radius: 50px;
 }
 
@@ -1030,12 +1101,12 @@ body::before {
     flex-direction: column;
     gap: 3px;
     min-width: 90px;
-    color: #aaa;
+    color: #b7c7bb;
     font-size: 10px;
 }
 
 .floating-total strong {
-    color: #fff;
+    color: var(--gold-light);
     font-size: 14px;
 }
 
@@ -1045,8 +1116,8 @@ body::before {
     color: #fff;
     font-size: 12px;
     font-weight: 900;
-    background: linear-gradient(135deg, #742bb5, #a64dff);
-    border: 1px solid #c28aff;
+    background: linear-gradient(135deg, #17643d, #278750);
+    border: 1px solid var(--gold);
     border-radius: 9px;
     cursor: pointer;
     transition:
@@ -1055,23 +1126,34 @@ body::before {
 }
 
 .floating-checkout-button:hover {
-    box-shadow: 0 0 15px rgba(180, 92, 255, 0.4);
+    box-shadow: 0 0 15px rgba(229, 196, 119, 0.25);
 }
 
 .floating-checkout-button:active {
     transform: scale(0.95);
 }
 
-/* 25. EFEK FOKUS KEYBOARD */
+/* 25. MENU JAVASCRIPT */
+
+.derbaymix-menu-panel {
+    background: #10291d !important;
+    border-color: var(--gold) !important;
+}
+
+.derbaymix-menu-panel a {
+    color: var(--text) !important;
+}
+
+/* 26. EFEK FOKUS KEYBOARD */
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-    outline: 2px solid #b45cff;
+    outline: 2px solid var(--gold-light);
     outline-offset: 4px;
 }
 
-/* 26. RESPONSIVE TABLET */
+/* 27. RESPONSIVE TABLET */
 
 @media (max-width: 768px) {
     body {
@@ -1089,7 +1171,7 @@ input:focus-visible {
     }
 }
 
-/* 27. RESPONSIVE HP */
+/* 28. RESPONSIVE HP */
 
 @media (max-width: 480px) {
     body {
@@ -1118,7 +1200,7 @@ input:focus-visible {
     .product {
         margin-top: 16px;
         padding: 15px;
-        border-radius: 13px;
+        border-radius: 14px;
     }
 
     .product h3 {
@@ -1193,7 +1275,7 @@ input:focus-visible {
     }
 }
 
-/* 28. HP LAYAR SANGAT KECIL */
+/* 29. HP LAYAR SANGAT KECIL */
 
 @media (max-width: 350px) {
     body {
@@ -1243,7 +1325,7 @@ input:focus-visible {
     }
 }
 
-/* 29. PENGATURAN ANIMASI */
+/* 30. PENGATURAN ANIMASI */
 
 @media (prefers-reduced-motion: reduce) {
     *,
